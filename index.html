@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f5f5;
+      margin: 0;
+    }
+
+    .container {
+      margin-top: 50px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .buy {
+      background: green;
+      color: white;
+    }
+
+    .paid {
+      background: #333;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <h2>Premium Notes</h2>
+
+    <img src="https://via.placeholder.com/300" alt="Product">
+
+    <h3>₹199</h3>
+
+    <p>Instant access after payment</p>
+
+    <!-- UPI PAYMENT BUTTON -->
+    <a href="upi://pay?pa=yourname@upi&pn=YourName&am=199&cu=INR">
+      <button class="buy">Pay via UPI</button>
+    </a>
+
+    <p>OR Scan QR</p>
+
+    <!-- QR CODE -->
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=yourname@upi&pn=YourName&am=199&cu=INR">
+
+    <br>
+
+    <button class="paid" onclick="confirmPayment()">I Have Paid</button>
+
+  </div>
+</div>
+
+<script>
+function confirmPayment() {
+  alert("Thank you! Send payment screenshot to WhatsApp or Email for confirmation.");
+}
+</script>
+
+</body>
+</html>
